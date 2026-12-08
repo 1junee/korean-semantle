@@ -1,0 +1,25 @@
+[project]
+name = "korean-semantle"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "numpy",
+    "kiwipiepy",
+    "voyageai",
+    "anthropic",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "httpx",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "voyage: 실제 Voyage API를 부르는 테스트. VOYAGE_API_KEY가 없으면 건너뛴다",
+]
