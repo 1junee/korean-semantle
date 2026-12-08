@@ -20,7 +20,7 @@ spec/semantle.md     스펙 (사용자가 쓰고 고친다)
 
 ```bash
 uv --directory backend sync                               # 파이썬 의존성
-uv --directory backend run uvicorn app.main:app --reload  # 서버 :8000
+uv --directory backend run --env-file .env fastapi dev app/main.py  # 서버 :8000 (키는 .env에서 환경 변수로)
 npm --prefix frontend install
 npm --prefix frontend run dev             # 화면 :5173, /api는 :8000으로 프록시
 ```
