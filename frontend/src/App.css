@@ -1,0 +1,150 @@
+:root {
+  --bg: #fafaf7;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --danger: #dc2626;
+  --ok: #15803d;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+/* 2. 입력 칸 */
+.guess-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font-size: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.guess-form input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.error {
+  color: var(--danger);
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+}
+
+/* 3. 버튼 줄 */
+.controls {
+  display: flex;
+  gap: 8px;
+}
+.controls button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* 4. 힌트 */
+.hints {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+/* 5. 결과 */
+.result {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+.result p {
+  margin: 0 0 6px;
+}
+.result.solved {
+  color: var(--ok);
+  font-weight: 600;
+}
+.nearest {
+  margin: 0;
+  padding-left: 20px;
+}
+.nearest li span + span {
+  margin-left: 8px;
+  color: var(--muted);
+}
+
+.notice {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* 6·7. 방금 단어, 기록 표 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+th {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+td.no {
+  color: var(--muted);
+  width: 3em;
+}
+td.bar {
+  width: 30%;
+}
+.last-guess {
+  background: var(--accent-soft);
+}
+.not-in-list {
+  margin-left: 4px;
+  color: var(--accent);
+  cursor: help;
+}
+
+/* 순위 막대 */
+.rank-bar {
+  height: 8px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.rank-bar-fill {
+  height: 100%;
+  background: var(--accent);
+}
+.far {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
